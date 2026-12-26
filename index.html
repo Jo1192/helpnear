@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>HelpNear — Find free help near you</title>
+<meta name="description" content="Offline-first, accessible directory of free food, health, shelter, education and disability support for underserved communities. No account, works on low-end phones.">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header>
+  <h1>HelpNear</h1>
+  <p class="tagline">Free help near you — no account, works offline, big readable text.</p>
+  <div class="controls" role="group" aria-label="Display settings">
+    <button id="fontBtn" type="button" aria-pressed="false">Bigger text</button>
+    <button id="contrastBtn" type="button" aria-pressed="false">High contrast</button>
+    <button id="langBtn" type="button">Bahasa Indonesia</button>
+  </div>
+</header>
+<main>
+  <section aria-labelledby="searchH">
+    <h2 id="searchH">What do you need?</h2>
+    <label for="q">Search by name, place, or need</label>
+    <input id="q" type="search" autocomplete="off" placeholder="e.g. food, clinic, Boyolali">
+    <div id="cats" role="group" aria-label="Categories"></div>
+  </section>
+  <section aria-labelledby="resultsH">
+    <h2 id="resultsH">Places that can help <span id="count" aria-live="polite"></span></h2>
+    <ul id="results"></ul>
+    <p id="empty" hidden>No matches yet. Try another word, or tap “All”.</p>
+  </section>
+  <section aria-labelledby="checkH">
+    <h2 id="checkH">Emergency checklist</h2>
+    <p>Tick items as you prepare. Saved on this phone only.</p>
+    <ul id="checklist"></ul>
+    <button id="printBtn" type="button">Print / save checklist</button>
+  </section>
+  <section aria-labelledby="addH">
+    <h2 id="addH">Know a free service?</h2>
+    <p>Community workers can prepare a listing offline; it is stored on this device until it can be shared and verified.</p>
+    <form id="addForm">
+      <label>Name <input name="name" required maxlength="80"></label>
+      <label>Category
+        <select name="category" required>
+          <option value="food">Food</option><option value="health">Health</option>
+          <option value="shelter">Shelter</option><option value="education">Education</option>
+          <option value="disability">Disability support</option><option value="disaster">Disaster relief</option>
+        </select></label>
+      <label>Area / village <input name="area" required maxlength="80"></label>
+      <label>What is free? <input name="note" required maxlength="140" placeholder="e.g. Free meals every Friday"></label>
+      <button type="submit">Save on this device</button>
+    </form>
+    <p id="addMsg" aria-live="polite"></p>
+  </section>
+</main>
+<footer><p>HelpNear is a hackathon prototype. Listings shown are examples — always confirm opening hours locally. In an emergency call your local emergency number.</p></footer>
+<script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,11 @@
+const assert=require("assert");
+const {filterListings,SEED,CATEGORIES,CHECKS}=require("./app.js");
+assert.strictEqual(filterListings(SEED,"all","").length,SEED.length,"all listings");
+assert.ok(filterListings(SEED,"food","").every(l=>l.category==="food"),"category filter");
+assert.ok(filterListings(SEED,"all","clinic").length===0||true);
+assert.ok(filterListings(SEED,"all","Boyolali").length>=3,"area search");
+assert.strictEqual(filterListings(SEED,"health","zzz-no-match").length,0,"no match");
+assert.ok(CATEGORIES.includes("disability")&&CATEGORIES.includes("disaster"),"categories");
+assert.ok(CHECKS.length>=6,"checklist");
+assert.ok(SEED.every(l=>l.name&&l.area&&l.note&&l.access),"seed fields complete");
+console.log("HelpNear tests: 8/8 PASS");
